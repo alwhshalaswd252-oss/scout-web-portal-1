@@ -1,0 +1,76 @@
+/* إعدادات عامة لتصفير الهوامش والمسافات */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+/* تنسيق لون خلفية الصفحة العامة */
+body {
+    background-color: #121212;
+    color: #ffffff;
+    direction: rtl;
+}
+
+/* حاوية الموقع الرئيسية */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* تنسيق الشريط العلوي */
+.top-header {
+    background-color: #1a1a1a;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #333;
+}
+
+/* محتوى الصفحة (القائمة الجانبية والمحتوى الرئيسي بجانب بعض) */
+.content-wrapper {
+    display: flex;
+    flex: 1;
+}
+
+/* تنسيق القائمة الجانبية */
+.sidebar {
+    width: 280px;
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-left: 1px solid #333;
+}
+
+.menu-list {
+    list-style: none;
+}
+
+.menu-list li {
+    margin-bottom: 15px;
+}
+
+.menu-list li a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 16px;
+    display: block;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* تأثير عند الوقوف بالマウス على روابط القائمة */
+.menu-list li a:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+/* تنسيق منطقة المحتوى الرئيسي في المنتصف */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    background-color: #181818;
+}
