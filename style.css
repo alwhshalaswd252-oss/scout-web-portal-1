@@ -1,76 +1,91 @@
-/* إعدادات عامة لتصفير الهوامش والمسافات */
+/* إعادة ضبط التنسيقات الأساسية */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* تنسيق لون خلفية الصفحة العامة */
+/* لون الخلفية الكحلي الغامق للموقع */
 body {
-    background-color: #121212;
+    background-color: #0b132b; /* لون كحلي غامق عصري */
     color: #ffffff;
-    direction: rtl;
+    display: flex;
+    min-height: 100vh;
+    direction: rtl; /* اتجاه الكتابة عربي */
 }
 
-/* حاوية الموقع الرئيسية */
-.main-container {
+/* الشريط الجانبي بالطول */
+.sidebar {
+    width: 250px;
+    background-color: #1c2541; /* درجة كحلي أفتح قليلاً لإبراز القائمة */
+    padding: 20px 15px;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-}
-
-/* تنسيق الشريط العلوي */
-.top-header {
-    background-color: #1a1a1a;
-    padding: 15px 30px;
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    border-bottom: 2px solid #333;
+    border-left: 1px solid #3a506b;
 }
 
-/* محتوى الصفحة (القائمة الجانبية والمحتوى الرئيسي بجانب بعض) */
-.content-wrapper {
-    display: flex;
-    flex: 1;
+/* شريط شعار الكشافة أعلى القائمة الجانبية */
+.sidebar .logo-container {
+    text-align: center;
+    margin-bottom: 30px;
 }
 
-/* تنسيق القائمة الجانبية */
-.sidebar {
-    width: 280px;
-    background-color: #1a1a1a;
-    padding: 20px;
-    border-left: 1px solid #333;
+.sidebar .logo-container img {
+    width: 90px;
+    height: auto;
+    margin-bottom: 10px;
 }
 
-.menu-list {
+.sidebar .logo-container h2 {
+    font-size: 1.1rem;
+    color: #48cae4;
+}
+
+/* عناوين وروابط القائمة الجانبية */
+.sidebar ul {
     list-style: none;
+    width: 100%;
 }
 
-.menu-list li {
+.sidebar ul li {
     margin-bottom: 15px;
 }
 
-.menu-list li a {
-    color: #ccc;
+.sidebar ul li a {
+    color: #e0e1dd;
     text-decoration: none;
-    font-size: 16px;
+    font-size: 1rem;
     display: block;
-    padding: 8px 12px;
-    border-radius: 5px;
-    transition: 0.3s;
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: background 0.3s;
 }
 
-/* تأثير عند الوقوف بالマウス على روابط القائمة */
-.menu-list li a:hover {
-    background-color: #333;
-    color: #fff;
+.sidebar ul li a:hover {
+    background-color: #3a506b;
+    color: #ffffff;
 }
 
-/* تنسيق منطقة المحتوى الرئيسي في المنتصف */
-.main-content {
+/* منطقة المحتوى الرئيسية وشريط العنوان العلوي */
+.main-wrapper {
     flex: 1;
-    padding: 30px;
-    background-color: #181818;
+    display: flex;
+    flex-direction: column;
+}
+
+/* شريط العنوان العلوي */
+.top-header {
+    background-color: #1c2541;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #3a506b;
+}
+
+.top-header h1 {
+    font-size: 1.3rem;
+    color: #ffffff;
 }
