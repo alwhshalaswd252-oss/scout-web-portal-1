@@ -93,7 +93,7 @@ body {
 .header-left-actions {
     display: flex;
     align-items: center;
-    gap: 15px; /* مسافة بين زر الـ + ومستطيل تسجيل الدخول */
+    gap: 20px; /* مسافة بين زر الـ + ومستطيل تسجيل الدخول */
 }
 
 /* تنسيق زر علامة الـ + */
@@ -101,8 +101,8 @@ body {
     background-color: #007bff;
     color: white;
     border: none;
-    width: 40px;
-    height: 40px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     font-size: 20px;
     cursor: pointer;
@@ -120,8 +120,8 @@ body {
 .login-box {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 15px;
+    gap: 10px;
+    padding: 10px 20px;
     background-color: #f8f9fa;
     border: 1px solid #ced4da;
     border-radius: 6px;
@@ -175,7 +175,7 @@ body {
     display: inline-block;
     position: relative;
     /* تحريك ترتيبه بالنسبة لباقي العناصر المجاورة له */
-    order: 1; /* غير الرقم (مثلاً 1 أو 2 أو 3) لتغيير ترتيبه بين العناصر */
+    order: 30 ; /* غير الرقم (مثلاً 1 أو 2 أو 3) لتغيير ترتيبه بين العناصر */
 }
 .add-btn {
     background-color: #007bff; /* لون الزر أزرق */
@@ -190,4 +190,34 @@ body {
     /* للتحكم في الهوامش والمكان بدقة: */
     margin-right: 10px;        /* مسافة من اليمين */
     margin-left: 10px;         /* مسافة من اليسار */
-}git commit -m "add header links and login box"
+}
+/* 1. ضبط شريط العنوان الرئيسي ليعمل كـ Flexbox */
+.main-header {
+    display: flex;
+    justify-content: space-between; /* يوزع العناصر: واحد يمين وواحد شمال خالص */
+    align-items: center;
+    direction: rtl; /* اتجاه الموقع من اليمين لليسار */
+    width: 100%;
+    padding: 10px 20px;
+}
+
+/* 2. جعل حاوية زر البلس تلتصق بأقصى الشمال تماماً */
+.dropdown-left-corner {
+    margin-right: auto; /* السر هنا: margin-right بـ auto بتدفع العنصر لأقصى الشمال في اتجاه RTL */
+    position: relative;
+}
+
+/* تنسيق شكل الزر الدائري */
+.add-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
