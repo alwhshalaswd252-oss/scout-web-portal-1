@@ -170,3 +170,24 @@ body {
 .dropdown:hover .dropdown-menu {
     display: block;
 }
+/* تنسيق زر الـ + */
+.dropdown {
+    display: inline-block;
+    position: relative;
+    /* تحريك ترتيبه بالنسبة لباقي العناصر المجاورة له */
+    order: 1; /* غير الرقم (مثلاً 1 أو 2 أو 3) لتغيير ترتيبه بين العناصر */
+}
+.add-btn {
+    background-color: #007bff; /* لون الزر أزرق */
+    color: white;              /* لون علامة + أبيض */
+    border: none;              /* بدون إطار */
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;        /* يجعل الزر دائرياً */
+    font-size: 20px;
+    cursor: pointer;
+    
+    /* للتحكم في الهوامش والمكان بدقة: */
+    margin-right: 10px;        /* مسافة من اليمين */
+    margin-left: 10px;         /* مسافة من اليسار */
+}git commit -m "add header links and login box"
