@@ -12,6 +12,8 @@ body {
     color: #ffffff;
     min-height: 100vh;
     direction: rtl;
+    display: flex;
+    flex-direction: column; 
 }
 
 /* تصميم الشريط العلوي بالعرض */
@@ -23,6 +25,7 @@ body {
     justify-content: space-between; /* بيبعد العنوان يمين خالص والأزرار شمال خالص */
     border-bottom: 1px solid #3a506b; /* خط سفلي فاصل خفيف */
     width: 100%;
+    height: 70px; /* تحديد ارتفاع ثابت للشريط العلوي */
 }
 
 /* عنوان الموقع */
@@ -47,6 +50,9 @@ body {
     border: 1px solid #3a506b;
     text-decoration: none; /* إلغاء الخط اللي تحت الرابط */
     font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* مسافة بين أيقونة المستخدم وكلمة تسجيل الدخول */
     transition: background 0.3s;
 }
 
@@ -89,7 +95,7 @@ body {
     left: 0;                    /* تلزق في ناحية اليسار تحت الزر */
     top: 45px;                  /* تنزل لتحت شوية عن الزر بمسافة مناسبة */
     background-color: #1c2541;
-    min-width: 160px;           /* عرض القائمة */
+    min-width: 190px;           /* عرض القائمة */
     box-shadow: 0px 8px 16px rgba(0,0,0,0.4); /* ظل خفيف تحت القائمة */
     border-radius: 6px;
     border: 1px solid #3a506b;
@@ -101,8 +107,11 @@ body {
     color: #e0e1dd;
     padding: 10px 15px;
     text-decoration: none;
-    display: block;             /* كل رابط ياخد سطر لوحده */
+    display: flex;
+    align-items: center;
+    gap: 10px;                  /* مسافة بين الأيقونة والنص */
     font-size: 0.9rem;
+    transition: background 0.2s;
 }
 
 .dropdown-menu .dropdown-item:hover {
@@ -110,10 +119,89 @@ body {
     color: #ffffff;
 }
 
+/* جعل الأيقونة داخل القائمة تأخذ حجماً منظماً ومحاذاة صحيحة */
+.dropdown-menu .dropdown-item i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
 /* أمر إظهار القائمة تلقائياً عند الوقوف بالماوس على الحاوية بتاعتها */
-.dropdown:hover .dropdown-menu {
+.dropdown:-menu.show {
     display: block;
 }
+
+
+/* تنسيق الحاوية الرئيسية والشريط الجانبي */
+.main-container {
+    display: flex;
+    flex: 1;
+    width: 100%;
+}
+
+.sidebar {
+    width: 260px;
+    background-color: #16213e;
+    border-left: 1px solid #3a506b;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h3 {
+    font-size: 1.1rem;
+    color: #48cae4;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 1px solid #3a506b;
+    padding-bottom: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 10px;
+}
+
+.sidebar ul li a {
+    color: #e0e1dd;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px; /* مسافة بين أيقونة القسم ونص القسم */
+    padding: 10px 12px;
+    border-radius: 6px;
+    transition: background 0.3s, color 0.3s;
+    font-size: 0.95rem;
+}
+
+.sidebar ul li a i {
+    color: #48cae4; /* لون موحد لأيقونات الشريط الجانبي */
+}
+
+.sidebar ul li a:hover {
+    background-color: #3a506b;
+    color: #ffffff;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    background-color: #0b132b;
+}
+
+.main-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.main-content p {
+    color: #a0aab2;
+}
+
 /* إعادة الضبط الأساسية */
 * {
     margin: 0;
