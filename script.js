@@ -1,25 +1,39 @@
-// المنتظر لحين تحميل عناصر الصفحة بالكامل قبل تشغيل الأكواد
 document.addEventListener('DOMContentLoaded', function () {
 
-    // 1. تحديد العناصر من الـ HTML باستخدام الـ ID والـ Class
-    const addBtn = document.getElementById('dropdownMenuButton'); // زر علامة الزائد (+)
-    const dropdownMenu = document.querySelector('.dropdown-menu'); // القائمة المنسدلة
+    // 1. التحكم في قائمة الروابط السريعة (+)
+    const addBtn = document.getElementById('dropdownMenuButton');
+    const dropdownMenu = document.querySelector('.dropdown-menu');
 
-    // 2. إضافة حدث الضغط (Click) على زر علامة الزائد (+)
-    addBtn.addEventListener('click', function (event) {
-        // منع انتشار الحدث لباقي الصفحة حتى لا تقفل القائمة فور فتحها
-        event.stopPropagation();
-        
-        // تبديل فئة "show" (لو موجودة يتم إزالتها، ولو مش موجودة يتم إضافتها)
-        dropdownMenu.classList.toggle('show');
-    });
+    if (addBtn && dropdownMenu) {
+        addBtn.addEventListener('click', function (event) {
+            event.stopPropagation();
+            // إغلاق قائمة الدخول لو كانت مفتوحة
+            if (loginMenu) loginMenu.classList.remove('show-login');
+            dropdownMenu.classList.toggle('show');
+        });
+    }
 
-    // 3. إضافة حدث الضغط في أي مكان في الشاشة لإغلاق القائمة
+    // 2. التحكم في قائمة تسجيل الدخول
+    const loginToggleBtn = document.getElementById('loginToggleBtn');
+    const loginMenu = document.getElementById('loginMenu');
+
+    if (loginToggleBtn && loginMenu) {
+        loginToggleBtn.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            // إغلاق قائمة الروابط لو كانت مفتوحة
+            if (dropdownMenu) dropdownMenu.classList.remove('show');
+            loginMenu.classList.toggle('show-login');
+        });
+    }
+
+    // 3. إغلاق أي قائمة مفتوحة عند الضغط في مكان فارغ خارجها
     document.addEventListener('click', function (event) {
-        // التحقق مما إذا كان الضغط تم خارج زر الزائد وخارج القائمة المنسدلة
-        if (!addBtn.contains(event.target) && !dropdownMenu.contains(event.target)) {
-            // إزالة فئة "show" لإخفاء القائمة
+        if (addBtn && dropdownMenu && !addBtn.contains(event.target) && !dropdownMenu.contains(event.target)) {
             dropdownMenu.classList.remove('show');
+        }
+        if (loginToggleBtn && loginMenu && !loginToggleBtn.contains(event.target) && !loginMenu.contains(event.target)) {
+            loginMenu.classList.remove('show-login');
         }
     });
 

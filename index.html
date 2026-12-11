@@ -1,69 +1,62 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة فريق الكشافة</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- ربط مكتبة Font Awesome للأيقونات عشان نقدر نظهر أيقونات مايكروسوفت وجوجل -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>القائد العام - منصة فريق كشافة وجوالة</title>
+  <!-- ربط ملف التنسيق الخارجي -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- 1. الشريط العلوي الرئيسي (ثابت فوق) -->
-    <header class="top-header">
-        <!-- عنوان الموقع في أقصى اليمين -->
-        <div class="header-title">
-            <h1>منصة فريق الجوالة والكشافة</h1>
+  <!-- 1. الشريط العلوي (العنوان الرئيسي للمنصة) -->
+  <header class="top-bar">
+    <h1>منصة فريق كشافة وجوالة</h1>
+  </header>
+
+  <!-- 2. حاوية الصفحة الرئيسية (تضم القائمة الجانبية + محتوى البروفايل) -->
+  <div class="page-layout">
+
+    <!-- القائمة الجانبية الواحدة على اليمين -->
+    <aside class="sidebar">
+      <nav>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="leader.html" class="active">القائد العام</a></li>
+          <li><a href="assistants.html">مساعدين القائد العام</a></li>
+          <li><a href="rovers.html">قادة الجوالة</a></li>
+          <li><a href="training.html">إعداد قادة</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- 3. منطقة المحتوى الرئيسية (بروفايل القائد العام) -->
+    <main class="profile-container">
+      <!-- الغلاف وصورة البروفايل المتداخلة -->
+      <div class="cover-photo"></div>
+      <img src="https://via.placeholder.com/150" alt="صورة القائد" class="profile-pic">
+
+      <!-- بيانات القائد -->
+      <div class="profile-info">
+        <h2 class="leader-name">اسم القائد العام</h2>
+        <p class="leader-title">القائد العام لفريق الكشافة والجوالة</p>
+      </div>
+
+      <!-- قسم رفع وعرض الملفات (وورد، إكسيل، باوربوينت، درايف) -->
+      <div class="files-section">
+        <h3>ملفات وبروتوكولات القسم</h3>
+        <div class="upload-controls">
+          <button class="btn-upload">📄 ملفات Word</button>
+          <button class="btn-upload">📊 ملفات Excel</button>
+          <button class="btn-upload">📽️ عروض PowerPoint</button>
+          <button class="btn-upload">☁️ مجلد Google Drive</button>
         </div>
+      </div>
+    </main>
 
-        <div class="header-left-actions">
-            <a href="#" class="login-box">
-                <i class="fas fa-user"></i>
-                <span>تسجيل الدخول</span>
-            </a>
+  </div>
 
-            <div class="dropdown">
-                <button class="add-btn" id="dropdownMenuButton" title="إضافة روابط سريعة">+</button>
-                <div class="dropdown-menu">
-                    <a class="dropdown-item" href="https://office.live.com" target="_blank">وورد (Word)</a>
-                    <a class="dropdown-item" href="https://office.live.com" target="_blank">إكسل (Excel)</a>
-                    <a class="dropdown-item" href="https://office.live.com" target="_blank">بوربوينت (PowerPoint)</a>
-                    <a class="dropdown-item" href="https://drive.google.com" target="_blank">جوجل درايف (Google Drive)</a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- 2. الحاوية الكبرى التي تقسم الصفحة تحت الشريط العلوي (شريط جانبي + محتوى) -->
-    <div class="main-container">
-        
-        <!-- الشريط الجانبي للأقسام (مثلاً في اليمين) -->
-        <aside class="sidebar">
-            <h3>الأقسام الرئيسية</h3>
-            <ul>
-                <li><a href="#"> القايد العام  </a></li>
-                <li><a href="#">مساعدين القايد العام  </a></li>
-                <li><a href="#">قسم الجوالة</a></li>
-                <li><a href="#">  القادة الكشافة </a></li>
-                <li><a href="#">قادة الفرق  </a></li>
-                <li><a href="#">النجمة الاولي </a></li>
-                <li><a href="#">مرشح النجمة الاولي </a></li>
-                <li><a href="#">اعداد قادة     </a></li>
-                <li><a href="#">عارفة الفرق  </a></li>
-                <li><a href="#">   مساعدين العريف الفريق  </a></li>
-                <li><a href="#">الأنشطة والرحلات</a></li>
-
-            </ul>
-        </aside>
-
-        <!-- محتوى الصفحة الرئيسي -->
-        <main class="main-content">
-        </main>
-
-    
-<!-- استدعاء ملف الجافا سكريبت الخارجي -->
-    <script src="script.js"></script></body>
-
+  <!-- ربط ملف الجافاسكريبت في آخر الصفحة -->
+  <script src="script.js"></script>
 </body>
 </html>
