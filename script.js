@@ -24,3 +24,38 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
 });
+// دالة حفظ بيانات تسجيل الدخول
+function handleLogin(event) {
+    event.preventDefault(); // لمنع إعادة تحميل الصفحة
+
+    // جلب البيانات من خانات الإدخال (تأكد إن الـ id مطابق للي عندك في HTML)
+    const userData = {
+        name: document.getElementById('userName').value,
+        age: document.getElementById('userAge').value,
+        dob: document.getElementById('userDob').value,
+        email: document.getElementById('userEmail').value
+    };
+
+    // حفظ البيانات في المتصفح
+    localStorage.setItem('scoutUser', JSON.stringify(userData));
+
+    alert('تم تسجيل الدخول بنجاح يا ' + userData.name);
+    // إخفاء فورم الدخول أو تحديث الشاشة لإظهار الاسم
+    updateUserUI();
+}
+
+// دالة إظهار اسم المستخدم بعد الدخول
+function updateUserUI() {
+    const savedUser = localStorage.getItem('scoutUser');
+    if (savedUser) {
+        const user = JSON.parse(savedUser);
+        // تغيير نص زرار تسجيل الدخول لاسم المستخدم
+        const loginBtn = document.getElementById('loginBtn');
+        if (loginBtn) {
+            loginBtn.textContent = 'أهلاً، ' + user.name;
+        }
+    }
+}
+
+// تشغيل الفحص أول ما الصفحة تفتح
+window.onload = updateUserUI;
