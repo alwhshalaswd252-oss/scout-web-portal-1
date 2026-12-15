@@ -1,0 +1,101 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5; /* خلفية فيسبوك الرمادية الفاتحة */
+    color: #1c1e21;
+    direction: rtl;
+}
+
+/* الشريط العلوي */
+.navbar {
+    background-color: #ffffff;
+    height: 60px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo {
+    color: #1877f2; /* أزرق فيسبوك */
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* تقسيمة الصفحة: قائمة جانبية + محتوى */
+.container {
+    display: flex;
+    max-width: 1200px;
+    margin: 20px auto;
+    gap: 20px;
+    padding: 0 15px;
+}
+
+/* القائمة الجانبية */
+.sidebar {
+    width: 260px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 15px;
+    color: #050505;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    transition: background 0.2s;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background-color: #e4e6eb;
+    color: #1877f2;
+}
+
+/* منطقة المحتوى (البطاقات) */
+.main-content {
+    flex: 1;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.card h1, .card h2 {
+    margin-bottom: 12px;
+    color: #1c1e21;
+}
+
+.btn-back {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 16px;
+    background-color: #1877f2;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.btn-back:hover {
+    background-color: #166fe5;
+}
